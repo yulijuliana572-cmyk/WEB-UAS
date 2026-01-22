@@ -1,0 +1,3034 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LOVELIST :: K-Pop Store</title>
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Cloud Candi Font -->
+    <link href="https://fonts.cdnfonts.com/css/cloud" rel="stylesheet">
+    <style>
+        /* === PINK & WHITE THEME === */
+        :root {
+            --pink-dark: #D81B60;
+            --pink-medium: #EC407A;
+            --pink-light: #F48FB1;
+            --pink-soft: #FCE4EC;
+            --pink-pastel: #FFEBEE;
+            --white: #FFFFFF;
+            --off-white: #FFF9FB;
+            --gray-light: #F5F5F5;
+            --gray-medium: #E0E0E0;
+            --gray-dark: #757575;
+            --pixel-grid: rgba(236, 64, 122, 0.08);
+            --pixel-dot: rgba(216, 27, 96, 0.12);
+            --soft-shadow: rgba(216, 27, 96, 0.1);
+            --glow-pink: rgba(236, 64, 122, 0.3);
+            --glow-gold: rgba(255, 215, 0, 0.2);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background: linear-gradient(135deg, var(--pink-pastel) 0%, var(--white) 50%, var(--pink-soft) 100%);
+            color: #333;
+            min-height: 100vh;
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        /* BLINKING STARS BACKGROUND */
+        .stars-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+            opacity: 0.1;
+            background-image: 
+                radial-gradient(3px 3px at 20px 30px, var(--pink-light) 50%, transparent 50%),
+                radial-gradient(2px 2px at 40px 70px, var(--pink-medium) 50%, transparent 50%),
+                radial-gradient(3px 3px at 60px 20px, var(--pink-light) 50%, transparent 50%),
+                radial-gradient(1px 1px at 80px 50px, var(--pink-medium) 50%, transparent 50%),
+                radial-gradient(2px 2px at 100px 80px, var(--pink-light) 50%, transparent 50%),
+                radial-gradient(3px 3px at 120px 40px, var(--pink-medium) 50%, transparent 50%),
+                radial-gradient(1px 1px at 140px 60px, var(--pink-light) 50%, transparent 50%),
+                radial-gradient(2px 2px at 160px 90px, var(--pink-medium) 50%, transparent 50%),
+                radial-gradient(3px 3px at 180px 30px, var(--pink-light) 50%, transparent 50%),
+                radial-gradient(2px 2px at 200px 80px, var(--pink-medium) 50%, transparent 50%);
+            background-size: 220px 220px;
+            animation: twinkle 3s infinite alternate;
+        }
+
+        @keyframes twinkle {
+            0% { opacity: 0.05; }
+            50% { opacity: 0.15; }
+            100% { opacity: 0.1; }
+        }
+
+        /* BLINKING HEARTS */
+        .hearts-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+            font-size: 24px;
+            color: var(--pink-light);
+            animation: floatHearts 20s infinite linear;
+        }
+
+        @keyframes floatHearts {
+            0% { transform: translateY(100vh) translateX(0); }
+            100% { transform: translateY(-100px) translateX(100px); }
+        }
+
+        /* === MAIN CONTAINER === */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* === SECTIONS === */
+        .section {
+            display: none;
+            min-height: 80vh;
+            animation: fadeIn 0.5s ease;
+            position: relative;
+            z-index: 1;
+        }
+
+        .section.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* === HEADER === */
+        .pixel-header {
+            text-align: center;
+            padding: 60px 20px;
+            margin-bottom: 40px;
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.95) 0%, rgba(252, 228, 236, 0.9) 50%, rgba(255, 235, 238, 0.8) 100%);
+            border: 3px solid rgba(236, 64, 122, 0.2);
+            border-radius: 25px;
+            position: relative;
+            box-shadow: 
+                0 10px 30px rgba(216, 27, 96, 0.1),
+                inset 0 1px 0 rgba(255, 255, 255, 0.5);
+            backdrop-filter: blur(10px);
+            animation: headerGlow 4s infinite alternate;
+            overflow: hidden;
+        }
+
+        @keyframes headerGlow {
+            0% { box-shadow: 0 10px 30px rgba(216, 27, 96, 0.1), inset 0 1px 0 rgba(255, 255, 255, 0.5); }
+            50% { box-shadow: 0 15px 40px rgba(236, 64, 122, 0.2), 0 0 30px rgba(255, 215, 0, 0.1), inset 0 1px 0 rgba(255, 255, 255, 0.5); }
+            100% { box-shadow: 0 10px 30px rgba(216, 27, 96, 0.1), inset 0 1px 0 rgba(255, 255, 255, 0.5); }
+        }
+
+        .pixel-header::before {
+            content: "";
+            position: absolute;
+            top: 10px;
+            left: 10px;
+            right: 10px;
+            bottom: 10px;
+            border: 2px solid rgba(236, 64, 122, 0.1);
+            border-radius: 20px;
+            pointer-events: none;
+        }
+
+        .logo {
+            font-family: 'Cloud', 'Arial Rounded MT Bold', 'Helvetica Rounded', sans-serif;
+            font-size: 72px;
+            background: linear-gradient(135deg, var(--pink-dark) 0%, var(--pink-medium) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 10px;
+            letter-spacing: 1px;
+            text-shadow: 2px 2px 4px rgba(216, 27, 96, 0.2);
+            animation: logoGlow 3s infinite alternate;
+            position: relative;
+        }
+
+        @keyframes logoGlow {
+            0% { text-shadow: 2px 2px 4px rgba(216, 27, 96, 0.2); }
+            100% { text-shadow: 2px 2px 8px rgba(236, 64, 122, 0.3), 0 0 15px rgba(255, 215, 0, 0.3); }
+        }
+
+        .logo::after {
+            content: "✨";
+            position: absolute;
+            top: -15px;
+            right: 100px;
+            font-size: 40px;
+            animation: sparkle 2s infinite alternate;
+        }
+
+        @keyframes sparkle {
+            0% { opacity: 0.5; transform: scale(0.8); }
+            100% { opacity: 1; transform: scale(1.2); }
+        }
+
+        .tagline {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 24px;
+            color: var(--pink-dark);
+            margin-bottom: 25px;
+            font-weight: 600;
+            animation: taglineGlow 3s infinite alternate;
+        }
+
+        @keyframes taglineGlow {
+            0% { color: var(--pink-dark); }
+            100% { color: var(--pink-medium); text-shadow: 0 0 10px rgba(236, 64, 122, 0.2); }
+        }
+
+        .description {
+            font-size: 18px;
+            color: var(--gray-dark);
+            max-width: 700px;
+            margin: 0 auto 30px;
+            line-height: 1.6;
+            background: rgba(255, 255, 255, 0.8);
+            padding: 25px;
+            border-radius: 15px;
+            border: 1px solid rgba(236, 64, 122, 0.1);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+        }
+
+        /* === NAV BUTTONS === */
+        .nav-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 25px;
+            margin: 40px 0;
+            flex-wrap: wrap;
+        }
+
+        .pixel-btn {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 18px;
+            font-weight: 600;
+            padding: 20px 40px;
+            background: linear-gradient(135deg, var(--pink-medium) 0%, var(--pink-dark) 100%);
+            border: 2px solid rgba(255, 255, 255, 0.5);
+            color: var(--white);
+            cursor: pointer;
+            text-decoration: none;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            min-width: 240px;
+            text-align: center;
+            border-radius: 15px;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 6px 20px rgba(216, 27, 96, 0.2);
+            animation: btnGlow 4s infinite alternate;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        @keyframes btnGlow {
+            0% { box-shadow: 0 6px 20px rgba(216, 27, 96, 0.2); }
+            50% { box-shadow: 0 8px 25px rgba(236, 64, 122, 0.3), 0 0 20px rgba(255, 215, 0, 0.2); }
+            100% { box-shadow: 0 6px 20px rgba(216, 27, 96, 0.2); }
+        }
+
+        .pixel-btn::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+            transition: left 0.7s;
+        }
+
+        .pixel-btn:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 30px rgba(216, 27, 96, 0.3);
+            border-color: rgba(255, 255, 255, 0.8);
+            animation: none;
+        }
+
+        .pixel-btn:hover::before {
+            left: 100%;
+        }
+
+        .pixel-btn:active {
+            transform: translateY(-2px);
+        }
+
+        /* === FLOATING CART ICON === */
+        .cart-icon {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background: linear-gradient(135deg, var(--pink-medium) 0%, var(--pink-dark) 100%);
+            color: var(--white);
+            padding: 15px 20px;
+            border: 2px solid rgba(255, 255, 255, 0.5);
+            font-family: 'Montserrat', sans-serif;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            z-index: 1000;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            border-radius: 15px;
+            box-shadow: 0 6px 20px rgba(216, 27, 96, 0.2);
+            transition: all 0.3s;
+            animation: cartGlow 3s infinite alternate;
+        }
+
+        @keyframes cartGlow {
+            0% { box-shadow: 0 6px 20px rgba(216, 27, 96, 0.2); }
+            50% { box-shadow: 0 8px 25px rgba(236, 64, 122, 0.3), 0 0 20px rgba(255, 215, 0, 0.2); }
+            100% { box-shadow: 0 6px 20px rgba(216, 27, 96, 0.2); }
+        }
+
+        .cart-icon:hover {
+            transform: translateY(-3px) scale(1.05);
+            box-shadow: 0 10px 25px rgba(216, 27, 96, 0.3);
+            border-color: rgba(255, 255, 255, 0.8);
+            animation: none;
+        }
+
+        .cart-count {
+            background: var(--white);
+            color: var(--pink-dark);
+            padding: 5px 12px;
+            border-radius: 50%;
+            min-width: 28px;
+            text-align: center;
+            font-weight: bold;
+            border: 1px solid rgba(255, 255, 255, 0.5);
+            font-size: 14px;
+        }
+
+        /* === PRODUCT GRID (VERTICAL) === */
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 30px;
+            padding: 25px 0;
+            margin: 30px 0;
+            border-radius: 15px;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* === PRODUCT CARD === */
+        .product-card {
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.95) 0%, rgba(252, 228, 236, 0.9) 100%);
+            border: 2px solid rgba(236, 64, 122, 0.15);
+            padding: 25px;
+            border-radius: 20px;
+            position: relative;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            box-shadow: 0 8px 25px rgba(216, 27, 96, 0.1);
+            backdrop-filter: blur(10px);
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            height: 100%;
+        }
+
+        .product-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 35px rgba(216, 27, 96, 0.2);
+            border-color: rgba(236, 64, 122, 0.3);
+            animation: productGlow 2s infinite alternate;
+        }
+
+        @keyframes productGlow {
+            0% { box-shadow: 0 15px 35px rgba(216, 27, 96, 0.2); }
+            100% { box-shadow: 0 15px 40px rgba(236, 64, 122, 0.3), 0 0 25px rgba(255, 215, 0, 0.2); }
+        }
+
+        .product-card::before {
+            content: "";
+            position: absolute;
+            top: 5px;
+            left: 5px;
+            right: 5px;
+            bottom: 5px;
+            border: 1px solid rgba(236, 64, 122, 0.05);
+            border-radius: 15px;
+            pointer-events: none;
+        }
+
+        .product-image {
+            width: 100%;
+            height: 220px;
+            background: linear-gradient(135deg, var(--pink-soft) 0%, var(--pink-pastel) 100%);
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 2px solid rgba(236, 64, 122, 0.15);
+            border-radius: 15px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .product-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s;
+        }
+
+        .product-image:hover img {
+            transform: scale(1.08);
+        }
+
+        .product-name {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 18px;
+            color: #333;
+            margin-bottom: 15px;
+            line-height: 1.4;
+            height: auto;
+            font-weight: 600;
+            min-height: 60px;
+            display: flex;
+            align-items: center;
+        }
+
+        .product-price {
+            font-family: 'Montserrat', sans-serif;
+            color: var(--pink-dark);
+            font-size: 24px;
+            margin-bottom: 15px;
+            font-weight: 700;
+        }
+
+        /* === PRODUCT ACTIONS === */
+        .product-actions {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            margin-top: auto;
+        }
+
+        .btn-chat {
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.9) 0%, rgba(252, 228, 236, 0.8) 100%);
+            color: var(--pink-dark);
+            border: 2px solid var(--pink-medium);
+            padding: 14px;
+            font-family: 'Montserrat', sans-serif;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        .btn-chat:hover {
+            background: linear-gradient(135deg, var(--pink-medium) 0%, var(--pink-dark) 100%);
+            color: white;
+            transform: translateY(-2px);
+            border-color: var(--pink-dark);
+            box-shadow: 0 5px 15px rgba(236, 64, 122, 0.3);
+        }
+
+        .action-row {
+            display: flex;
+            gap: 10px;
+        }
+
+        .btn-add {
+            flex: 2;
+            background: linear-gradient(135deg, var(--pink-medium) 0%, var(--pink-dark) 100%);
+            color: var(--white);
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            padding: 14px;
+            font-family: 'Montserrat', sans-serif;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        .btn-add:hover {
+            background: linear-gradient(135deg, var(--pink-dark) 0%, var(--pink-medium) 100%);
+            transform: translateY(-2px);
+            border-color: rgba(255, 255, 255, 0.5);
+            box-shadow: 0 5px 15px rgba(236, 64, 122, 0.3);
+        }
+
+        .btn-buy {
+            flex: 1;
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.9) 0%, rgba(252, 228, 236, 0.8) 100%);
+            color: var(--pink-dark);
+            border: 2px solid rgba(236, 64, 122, 0.3);
+            padding: 14px;
+            font-family: 'Montserrat', sans-serif;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        .btn-buy:hover {
+            background: linear-gradient(135deg, var(--pink-medium) 0%, var(--pink-dark) 100%);
+            color: white;
+            transform: translateY(-2px);
+            border-color: rgba(255, 255, 255, 0.5);
+            box-shadow: 0 5px 15px rgba(236, 64, 122, 0.3);
+        }
+
+        /* === VARIANT SELECTOR === */
+        .variant-selector {
+            margin-bottom: 20px;
+        }
+
+        .variant-label {
+            display: block;
+            color: var(--gray-dark);
+            font-size: 14px;
+            font-weight: 500;
+            margin-bottom: 8px;
+        }
+
+        .variant-dropdown {
+            width: 100%;
+            padding: 12px;
+            background: rgba(255, 255, 255, 0.9);
+            border: 2px solid rgba(236, 64, 122, 0.2);
+            color: #333;
+            font-family: 'Montserrat', sans-serif;
+            font-size: 14px;
+            cursor: pointer;
+            border-radius: 10px;
+            transition: border-color 0.3s;
+        }
+
+        .variant-dropdown:focus {
+            border-color: var(--pink-medium);
+            outline: none;
+            box-shadow: 0 0 0 3px rgba(236, 64, 122, 0.1);
+        }
+
+        /* === ABOUT SECTION === */
+        .about-section {
+            margin: 50px 0;
+            padding: 40px;
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.95) 0%, rgba(252, 228, 236, 0.9) 100%);
+            border: 2px solid rgba(236, 64, 122, 0.15);
+            border-radius: 25px;
+            box-shadow: 0 10px 30px rgba(216, 27, 96, 0.1);
+            backdrop-filter: blur(10px);
+            position: relative;
+            z-index: 1;
+        }
+
+        .about-title {
+            font-family: 'Montserrat', sans-serif;
+            color: var(--pink-dark);
+            font-size: 32px;
+            margin-bottom: 20px;
+            text-align: center;
+            font-weight: 700;
+        }
+
+        .about-content {
+            font-size: 18px;
+            line-height: 1.8;
+            color: var(--gray-dark);
+            text-align: center;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        /* === BACK BUTTON === */
+        .back-btn {
+            display: inline-block;
+            margin: 20px 0;
+            padding: 15px 30px;
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.9) 0%, rgba(252, 228, 236, 0.8) 100%);
+            color: var(--pink-dark);
+            border: 2px solid rgba(236, 64, 122, 0.2);
+            font-family: 'Montserrat', sans-serif;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            text-decoration: none;
+            transition: all 0.3s;
+            border-radius: 12px;
+            position: relative;
+            z-index: 2;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            width: fit-content;
+        }
+
+        .back-btn:hover {
+            background: linear-gradient(135deg, rgba(236, 64, 122, 0.1) 0%, rgba(216, 27, 96, 0.1) 100%);
+            transform: translateX(-5px);
+            border-color: rgba(236, 64, 122, 0.3);
+            box-shadow: 0 5px 15px rgba(216, 27, 96, 0.1);
+        }
+
+        /* === CATEGORIES GRID === */
+        .categories-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            margin: 50px 0;
+        }
+
+        .category-card {
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.95) 0%, rgba(252, 228, 236, 0.9) 100%);
+            border: 2px solid rgba(236, 64, 122, 0.15);
+            padding: 35px 25px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            overflow: hidden;
+            border-radius: 20px;
+            box-shadow: 0 8px 25px rgba(216, 27, 96, 0.1);
+            backdrop-filter: blur(10px);
+            z-index: 1;
+        }
+
+        .category-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 35px rgba(216, 27, 96, 0.2);
+            border-color: rgba(236, 64, 122, 0.3);
+        }
+
+        .category-card::before {
+            content: "";
+            position: absolute;
+            top: 5px;
+            left: 5px;
+            right: 5px;
+            bottom: 5px;
+            border: 1px solid rgba(236, 64, 122, 0.05);
+            border-radius: 15px;
+            pointer-events: none;
+        }
+
+        .category-icon {
+            font-size: 70px;
+            margin-bottom: 20px;
+            display: block;
+            color: var(--pink-medium);
+            animation: iconFloat 3s infinite alternate;
+        }
+
+        @keyframes iconFloat {
+            0% { transform: translateY(0); }
+            100% { transform: translateY(-10px); }
+        }
+
+        .category-title {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 22px;
+            color: var(--pink-dark);
+            margin-bottom: 10px;
+            font-weight: 700;
+        }
+
+        .category-desc {
+            color: var(--gray-dark);
+            font-size: 16px;
+        }
+
+        /* === MODALS === */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.7);
+            backdrop-filter: blur(5px);
+            z-index: 10000;
+            overflow-y: auto;
+        }
+
+        .modal.active {
+            display: block;
+        }
+
+        .modal-content {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 90%;
+            max-width: 800px;
+            max-height: 90vh;
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.98) 0%, rgba(252, 228, 236, 0.95) 100%);
+            border: 3px solid rgba(236, 64, 122, 0.2);
+            padding: 30px;
+            overflow-y: auto;
+            border-radius: 25px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            backdrop-filter: blur(20px);
+            z-index: 10001;
+        }
+
+        .close-modal {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background: var(--pink-medium);
+            color: var(--white);
+            border: none;
+            padding: 10px 15px;
+            cursor: pointer;
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 600;
+            font-size: 14px;
+            border-radius: 10px;
+            transition: background 0.3s;
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            z-index: 10002;
+        }
+
+        .close-modal:hover {
+            background: var(--pink-dark);
+        }
+
+        /* === CART MODAL === */
+        .cart-header {
+            font-family: 'Montserrat', sans-serif;
+            color: var(--pink-dark);
+            font-size: 32px;
+            margin-bottom: 20px;
+            text-align: center;
+            font-weight: 700;
+        }
+
+        .cart-items {
+            margin: 20px 0;
+            max-height: 400px;
+            overflow-y: auto;
+            padding-right: 10px;
+        }
+
+        .cart-items::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        .cart-items::-webkit-scrollbar-track {
+            background: rgba(236, 64, 122, 0.05);
+            border-radius: 4px;
+        }
+
+        .cart-items::-webkit-scrollbar-thumb {
+            background: linear-gradient(135deg, var(--pink-medium) 0%, var(--pink-dark) 100%);
+            border-radius: 4px;
+        }
+
+        .cart-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px;
+            background: rgba(255, 255, 255, 0.8);
+            margin-bottom: 15px;
+            border: 2px solid rgba(236, 64, 122, 0.15);
+            border-radius: 15px;
+            transition: all 0.3s;
+        }
+
+        .cart-item:hover {
+            border-color: rgba(236, 64, 122, 0.3);
+            transform: translateX(5px);
+            box-shadow: 0 5px 15px rgba(216, 27, 96, 0.1);
+        }
+
+        .cart-item-info {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .cart-checkbox {
+            margin-right: 10px;
+            width: 20px;
+            height: 20px;
+            cursor: pointer;
+            accent-color: var(--pink-medium);
+        }
+
+        .cart-item-name {
+            font-family: 'Montserrat', sans-serif;
+            color: #333;
+            font-size: 16px;
+            font-weight: 600;
+        }
+
+        .cart-item-variant {
+            font-size: 14px;
+            color: var(--gray-dark);
+        }
+
+        .cart-item-price {
+            color: var(--pink-dark);
+            font-family: 'Montserrat', sans-serif;
+            font-size: 16px;
+            font-weight: 700;
+        }
+
+        /* === CHECKOUT MODAL === */
+        .checkout-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+        }
+
+        .form-section, .summary-section {
+            padding: 25px;
+            background: rgba(255, 255, 255, 0.9);
+            border: 2px solid rgba(236, 64, 122, 0.15);
+            border-radius: 20px;
+        }
+
+        .form-title {
+            font-family: 'Montserrat', sans-serif;
+            color: var(--pink-dark);
+            font-size: 22px;
+            margin-bottom: 20px;
+            font-weight: 700;
+        }
+
+        .form-group {
+            margin-bottom: 15px;
+        }
+
+        .form-label {
+            display: block;
+            color: var(--gray-dark);
+            margin-bottom: 8px;
+            font-family: 'Montserrat', sans-serif;
+            font-size: 14px;
+            font-weight: 500;
+        }
+
+        .form-input, .form-select, .form-textarea {
+            width: 100%;
+            padding: 12px;
+            background: rgba(255, 255, 255, 0.95);
+            border: 2px solid rgba(236, 64, 122, 0.2);
+            color: #333;
+            font-family: 'Montserrat', sans-serif;
+            font-size: 14px;
+            border-radius: 10px;
+            transition: border-color 0.3s;
+        }
+
+        .form-input:focus, .form-select:focus, .form-textarea:focus {
+            border-color: var(--pink-medium);
+            outline: none;
+            box-shadow: 0 0 0 3px rgba(236, 64, 122, 0.1);
+        }
+
+        /* === BANK SELECTION === */
+        .bank-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 10px;
+            margin-top: 10px;
+        }
+
+        .bank-option {
+            padding: 12px;
+            background: rgba(255, 255, 255, 0.8);
+            border: 2px solid rgba(236, 64, 122, 0.15);
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-size: 12px;
+            color: var(--gray-dark);
+            border-radius: 10px;
+            font-family: 'Montserrat', sans-serif;
+        }
+
+        .bank-option:hover, .bank-option.selected {
+            background: linear-gradient(135deg, var(--pink-medium) 0%, var(--pink-dark) 100%);
+            color: var(--white);
+            border-color: rgba(255, 255, 255, 0.3);
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(216, 27, 96, 0.2);
+        }
+
+        /* === COURIER SELECTION === */
+        .courier-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 10px;
+            margin-top: 10px;
+        }
+
+        .courier-option {
+            padding: 12px;
+            background: rgba(255, 255, 255, 0.8);
+            border: 2px solid rgba(236, 64, 122, 0.15);
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-size: 12px;
+            color: var(--gray-dark);
+            border-radius: 10px;
+            font-family: 'Montserrat', sans-serif;
+        }
+
+        .courier-option:hover, .courier-option.selected {
+            background: linear-gradient(135deg, var(--pink-medium) 0%, var(--pink-dark) 100%);
+            color: var(--white);
+            border-color: rgba(255, 255, 255, 0.3);
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(216, 27, 96, 0.2);
+        }
+
+        /* === VOUCHER SECTION === */
+        .voucher-section {
+            background: rgba(255, 255, 255, 0.8);
+            padding: 20px;
+            border: 2px dashed rgba(236, 64, 122, 0.3);
+            margin: 20px 0;
+            border-radius: 15px;
+        }
+
+        .voucher-input {
+            display: flex;
+            gap: 10px;
+            margin-top: 10px;
+        }
+
+        .voucher-input input {
+            flex: 1;
+            padding: 12px;
+            background: rgba(255, 255, 255, 0.95);
+            border: 2px solid rgba(236, 64, 122, 0.2);
+            color: #333;
+            border-radius: 10px;
+            font-family: 'Montserrat', sans-serif;
+        }
+
+        .apply-voucher {
+            padding: 12px 20px;
+            background: linear-gradient(135deg, var(--pink-medium) 0%, var(--pink-dark) 100%);
+            color: var(--white);
+            border: none;
+            cursor: pointer;
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 600;
+            font-size: 14px;
+            border-radius: 10px;
+            transition: all 0.3s;
+        }
+
+        .apply-voucher:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(216, 27, 96, 0.3);
+        }
+
+        /* === ORDER SUMMARY === */
+        .summary-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 12px 0;
+            border-bottom: 1px solid rgba(236, 64, 122, 0.1);
+            color: var(--gray-dark);
+            font-family: 'Montserrat', sans-serif;
+        }
+
+        .summary-total {
+            display: flex;
+            justify-content: space-between;
+            padding: 20px 0;
+            margin-top: 20px;
+            border-top: 3px solid var(--pink-medium);
+            font-family: 'Montserrat', sans-serif;
+            color: var(--pink-dark);
+            font-size: 22px;
+            font-weight: 700;
+        }
+
+        /* === ORDER ID WARNING === */
+        .order-id-warning {
+            background: rgba(255, 255, 255, 0.9);
+            border: 3px solid var(--pink-medium);
+            padding: 25px;
+            margin: 20px 0;
+            text-align: center;
+            border-radius: 20px;
+        }
+
+        .order-id {
+            font-family: 'Montserrat', sans-serif;
+            color: var(--pink-dark);
+            font-size: 24px;
+            margin: 15px 0;
+            background: rgba(255, 255, 255, 0.95);
+            padding: 15px;
+            border: 2px solid rgba(236, 64, 122, 0.2);
+            border-radius: 15px;
+            letter-spacing: 1px;
+            font-weight: 700;
+        }
+
+        .copy-btn {
+            margin-top: 15px;
+            padding: 12px 25px;
+            background: linear-gradient(135deg, var(--pink-medium) 0%, var(--pink-dark) 100%);
+            color: var(--white);
+            border: none;
+            cursor: pointer;
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 600;
+            font-size: 14px;
+            border-radius: 10px;
+            transition: all 0.3s;
+        }
+
+        .copy-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(216, 27, 96, 0.3);
+        }
+
+        /* === TRACK ORDER MODAL === */
+        .track-order-form {
+            text-align: center;
+            padding: 40px;
+        }
+
+        .track-input {
+            padding: 15px;
+            width: 80%;
+            background: rgba(255, 255, 255, 0.95);
+            border: 2px solid rgba(236, 64, 122, 0.2);
+            color: #333;
+            font-size: 18px;
+            margin: 20px 0;
+            font-family: 'Montserrat', sans-serif;
+            border-radius: 15px;
+            text-align: center;
+        }
+
+        /* === PRE-ORDER PAGE === */
+        .po-form {
+            max-width: 600px;
+            margin: 0 auto;
+            padding: 30px;
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.95) 0%, rgba(252, 228, 236, 0.9) 100%);
+            border: 2px solid rgba(236, 64, 122, 0.15);
+            border-radius: 25px;
+            box-shadow: 0 10px 30px rgba(216, 27, 96, 0.1);
+        }
+
+        .po-instructions {
+            background: rgba(255, 255, 255, 0.8);
+            padding: 25px;
+            border: 2px dashed rgba(236, 64, 122, 0.3);
+            margin: 20px 0;
+            border-radius: 20px;
+        }
+
+        .contact-links {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin: 30px 0;
+        }
+
+        .contact-btn {
+            padding: 15px 30px;
+            background: linear-gradient(135deg, var(--pink-medium) 0%, var(--pink-dark) 100%);
+            color: var(--white);
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 600;
+            text-decoration: none;
+            transition: all 0.3s;
+            border-radius: 15px;
+            font-size: 14px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .contact-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(216, 27, 96, 0.3);
+        }
+
+        /* === HOW TO ORDER SECTION === */
+        .steps-container {
+            margin: 40px 0;
+        }
+
+        .step {
+            background: rgba(255, 255, 255, 0.9);
+            padding: 25px;
+            margin-bottom: 20px;
+            border-left: 5px solid var(--pink-medium);
+            position: relative;
+            border-radius: 15px;
+            border: 2px solid rgba(236, 64, 122, 0.15);
+            transition: all 0.3s;
+            box-shadow: 0 5px 15px rgba(216, 27, 96, 0.05);
+        }
+
+        .step:hover {
+            transform: translateX(5px);
+            border-color: rgba(236, 64, 122, 0.3);
+            box-shadow: 0 8px 25px rgba(216, 27, 96, 0.1);
+        }
+
+        .step-number {
+            position: absolute;
+            top: -15px;
+            left: -15px;
+            background: linear-gradient(135deg, var(--pink-medium) 0%, var(--pink-dark) 100%);
+            color: var(--white);
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Montserrat', sans-serif;
+            font-size: 18px;
+            font-weight: 700;
+            border: 2px solid rgba(255, 255, 255, 0.5);
+            box-shadow: 0 3px 10px rgba(216, 27, 96, 0.2);
+        }
+
+        .step-title {
+            font-family: 'Montserrat', sans-serif;
+            color: var(--pink-dark);
+            font-size: 20px;
+            margin-bottom: 10px;
+            font-weight: 700;
+        }
+
+        .step-desc {
+            color: var(--gray-dark);
+            line-height: 1.6;
+        }
+
+        /* === CONTACT SECTION === */
+        .contact-info {
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.95) 0%, rgba(252, 228, 236, 0.9) 100%);
+            padding: 40px;
+            border: 2px solid rgba(236, 64, 122, 0.15);
+            margin: 40px 0;
+            text-align: center;
+            border-radius: 25px;
+            box-shadow: 0 10px 30px rgba(216, 27, 96, 0.1);
+        }
+
+        .contact-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin: 30px 0;
+        }
+
+        .contact-item {
+            padding: 25px;
+            background: rgba(255, 255, 255, 0.8);
+            border: 2px solid rgba(236, 64, 122, 0.15);
+            border-radius: 20px;
+            transition: all 0.3s;
+            box-shadow: 0 5px 15px rgba(216, 27, 96, 0.05);
+        }
+
+        .contact-item:hover {
+            transform: translateY(-5px);
+            border-color: rgba(236, 64, 122, 0.3);
+            box-shadow: 0 10px 25px rgba(216, 27, 96, 0.1);
+        }
+
+        .contact-icon {
+            font-size: 40px;
+            margin-bottom: 15px;
+            display: block;
+            color: var(--pink-medium);
+        }
+
+        .contact-label {
+            color: var(--gray-dark);
+            font-size: 14px;
+            margin-bottom: 5px;
+            font-weight: 500;
+        }
+
+        .contact-value {
+            color: var(--pink-dark);
+            font-family: 'Montserrat', sans-serif;
+            font-size: 16px;
+            font-weight: 600;
+            word-break: break-all;
+        }
+
+        .chat-seller-btn {
+            margin-top: 20px;
+            padding: 15px 40px;
+            background: linear-gradient(135deg, var(--pink-medium) 0%, var(--pink-dark) 100%);
+            color: var(--white);
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            border-radius: 15px;
+            font-size: 16px;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .chat-seller-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(216, 27, 96, 0.3);
+        }
+
+        /* === CHAT MODAL === */
+        .chat-container {
+            height: 400px;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .chat-messages {
+            flex: 1;
+            overflow-y: auto;
+            padding: 20px;
+            background: rgba(255, 255, 255, 0.9);
+            border: 2px solid rgba(236, 64, 122, 0.15);
+            margin-bottom: 20px;
+            border-radius: 20px;
+        }
+
+        .chat-input-area {
+            display: flex;
+            gap: 10px;
+        }
+
+        .chat-input {
+            flex: 1;
+            padding: 12px;
+            background: rgba(255, 255, 255, 0.95);
+            border: 2px solid rgba(236, 64, 122, 0.2);
+            color: #333;
+            font-family: 'Montserrat', sans-serif;
+            border-radius: 15px;
+            font-size: 14px;
+        }
+
+        .send-btn {
+            padding: 12px 25px;
+            background: linear-gradient(135deg, var(--pink-medium) 0%, var(--pink-dark) 100%);
+            color: var(--white);
+            border: none;
+            cursor: pointer;
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 600;
+            border-radius: 15px;
+            transition: all 0.3s;
+        }
+
+        .send-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(216, 27, 96, 0.3);
+        }
+
+        /* === RESPONSIVE DESIGN === */
+        @media (max-width: 768px) {
+            .logo {
+                font-size: 48px;
+            }
+            
+            .logo::after {
+                right: 30px;
+                font-size: 30px;
+            }
+            
+            .tagline {
+                font-size: 20px;
+            }
+            
+            .pixel-btn {
+                min-width: 200px;
+                font-size: 16px;
+                padding: 15px 25px;
+            }
+            
+            .nav-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .checkout-container {
+                grid-template-columns: 1fr;
+            }
+            
+            .bank-grid, .courier-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            .cart-icon {
+                top: 10px;
+                right: 10px;
+                font-size: 14px;
+                padding: 12px;
+            }
+            
+            .modal-content {
+                padding: 20px;
+                width: 95%;
+            }
+            
+            .track-input {
+                width: 90%;
+            }
+            
+            .products-grid {
+                grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            }
+        }
+
+        @media (max-width: 480px) {
+            .logo {
+                font-size: 40px;
+            }
+            
+            .logo::after {
+                right: 20px;
+                font-size: 25px;
+            }
+            
+            .bank-grid, .courier-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .contact-links {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .action-row {
+                flex-direction: column;
+            }
+            
+            .categories-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .contact-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .products-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* === UTILITY CLASSES === */
+        .text-center {
+            text-align: center;
+        }
+
+        .mb-20 {
+            margin-bottom: 20px;
+        }
+
+        .mt-20 {
+            margin-top: 20px;
+        }
+
+        .mb-40 {
+            margin-bottom: 40px;
+        }
+
+        .mt-40 {
+            margin-top: 40px;
+        }
+
+        .highlight {
+            color: var(--pink-dark);
+            font-weight: 700;
+        }
+
+        .free-shipping {
+            color: var(--pink-dark);
+            font-weight: 700;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.8; }
+        }
+
+        /* === HOMEPAGE ENHANCEMENTS === */
+        .homepage-features {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 25px;
+            margin: 50px 0;
+        }
+
+        .feature-card {
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.95) 0%, rgba(252, 228, 236, 0.9) 100%);
+            padding: 30px;
+            border-radius: 20px;
+            border: 2px solid rgba(236, 64, 122, 0.15);
+            text-align: center;
+            transition: all 0.3s;
+            box-shadow: 0 8px 25px rgba(216, 27, 96, 0.1);
+        }
+
+        .feature-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 35px rgba(216, 27, 96, 0.2);
+            border-color: rgba(236, 64, 122, 0.3);
+        }
+
+        .feature-icon {
+            font-size: 50px;
+            margin-bottom: 20px;
+            color: var(--pink-medium);
+            animation: iconFloat 3s infinite alternate;
+        }
+
+        .feature-title {
+            font-family: 'Montserrat', sans-serif;
+            color: var(--pink-dark);
+            font-size: 22px;
+            margin-bottom: 10px;
+            font-weight: 700;
+        }
+
+        .feature-desc {
+            color: var(--gray-dark);
+            font-size: 16px;
+        }
+
+        /* === NEW ARRIVALS SECTION === */
+        .new-arrivals {
+            margin: 60px 0;
+        }
+
+        .section-title {
+            font-family: 'Montserrat', sans-serif;
+            color: var(--pink-dark);
+            font-size: 32px;
+            text-align: center;
+            margin-bottom: 40px;
+            font-weight: 700;
+            position: relative;
+            display: inline-block;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+
+        .section-title::after {
+            content: "";
+            position: absolute;
+            bottom: -10px;
+            left: 0;
+            width: 100%;
+            height: 3px;
+            background: linear-gradient(90deg, var(--pink-medium), var(--pink-dark));
+            border-radius: 3px;
+        }
+    </style>
+</head>
+<body>
+    <!-- Background Elements -->
+    <div class="stars-bg"></div>
+    <div class="hearts-bg"></div>
+
+    <!-- Cart Icon -->
+    <div class="cart-icon" onclick="showCart()">
+        🛒 CART <span class="cart-count" id="cartCount">0</span>
+    </div>
+
+    <!-- Main Container -->
+    <div class="container">
+        <!-- SECTION 1: HOME -->
+        <section id="home" class="section active">
+            <div class="pixel-header">
+                <h1 class="logo">LOVELIST</h1>
+                <p class="tagline">things you love, ready to order</p>
+                <p class="description">
+                    ✨ Digital concept store untuk para fangirl/fanboy K-Pop yang suka jajan barang seputar K-Pop. 
+                    Dari yang Ready Stock sampai Pre-Order! Semua barang official dengan harga terbaik 🎉
+                </p>
+                
+                <div class="nav-buttons">
+                    <button class="pixel-btn" onclick="showSection('categories')">
+                        🚀 START SHOPPING
+                    </button>
+                    <button class="pixel-btn" onclick="showSection('howto')">
+                        ❓ HOW TO ORDER
+                    </button>
+                    <button class="pixel-btn" onclick="showSection('preorder')">
+                        📅 PRE-ORDER
+                    </button>
+                    <button class="pixel-btn" onclick="showTrackOrder()">
+                        📦 TRACK ORDER
+                    </button>
+                </div>
+            </div>
+
+            <!-- Features Section -->
+            <div class="homepage-features">
+                <div class="feature-card">
+                    <div class="feature-icon">🌟</div>
+                    <h3 class="feature-title">100% OFFICIAL</h3>
+                    <p class="feature-desc">Semua barang original dan resmi dari agen/distributor terpercaya</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🚚</div>
+                    <h3 class="feature-title">FREE SHIPPING</h3>
+                    <p class="feature-desc">Gratis ongkir untuk order di atas Rp 500.000 dengan kode LOVEFREEONGKIR</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">💬</div>
+                    <h3 class="feature-title">CHAT SELLER</h3>
+                    <p class="feature-desc">Tanya langsung ke seller via chat untuk info stok dan kondisi barang</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🛡️</div>
+                    <h3 class="feature-title">AMAN & TERPERCAYA</h3>
+                    <p class="feature-desc">Sudah lebih dari 5.000 transaksi aman dengan rating 4.9/5.0</p>
+                </div>
+            </div>
+
+            <!-- About Section -->
+            <div class="about-section">
+                <h2 class="about-title">ABOUT LOVELIST</h2>
+                <p class="about-content">
+                    LOVELIST adalah online store buat kamu yang suka barang-barang seputar K-Pop tapi males checkout dan ribet. 
+                    Di web ini kalian tinggal pilih item, isi form, bayar. Done. Simple, aman dan Kpopers friendly. 
+                    Kami menyediakan album, lightstick, photocard, dan merch official dari grup favoritmu! 💖
+                </p>
+            </div>
+
+            <!-- New Arrivals Section -->
+            <div class="new-arrivals">
+                <h2 class="section-title">NEW ARRIVALS ✨</h2>
+                <div class="products-grid" id="homeProducts">
+                    <!-- New arrival products will be loaded here -->
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 2: CATEGORIES -->
+        <section id="categories" class="section">
+            <button class="back-btn" onclick="showSection('home')">← BACK TO HOME</button>
+            
+            <h2 class="about-title mb-40">CHOOSE YOUR CATEGORY</h2>
+            
+            <div class="categories-grid">
+                <div class="category-card" onclick="showCategory('albums')">
+                    <span class="category-icon">💿</span>
+                    <h3 class="category-title">K-POP ALBUMS</h3>
+                    <p class="category-desc">Official albums, ready stock & pre-order</p>
+                </div>
+                
+                <div class="category-card" onclick="showCategory('lightsticks')">
+                    <span class="category-icon">💡</span>
+                    <h3 class="category-title">LIGHT STICKS</h3>
+                    <p class="category-desc">Official concert lightsticks</p>
+                </div>
+                
+                <div class="category-card" onclick="showCategory('photocards')">
+                    <span class="category-icon">📸</span>
+                    <h3 class="category-title">PHOTOCARDS</h3>
+                    <p class="category-desc">Official member photocards with variants</p>
+                </div>
+                
+                <div class="category-card" onclick="showCategory('merch')">
+                    <span class="category-icon">🎁</span>
+                    <h3 class="category-title">MERCH & GOODS</h3>
+                    <p class="category-desc">Official merch & weverse memberships</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 3-6: PRODUCT PAGES (VERTICAL LAYOUT) -->
+        <section id="albums" class="section">
+            <button class="back-btn" onclick="showSection('categories')">← BACK TO CATEGORIES</button>
+            <h2 class="about-title mb-40">K-POP ALBUMS 💿</h2>
+            <div class="products-grid" id="albumsContainer"></div>
+        </section>
+
+        <section id="lightsticks" class="section">
+            <button class="back-btn" onclick="showSection('categories')">← BACK TO CATEGORIES</button>
+            <h2 class="about-title mb-40">LIGHT STICKS 💡</h2>
+            <div class="products-grid" id="lightsticksContainer"></div>
+        </section>
+
+        <section id="photocards" class="section">
+            <button class="back-btn" onclick="showSection('categories')">← BACK TO CATEGORIES</button>
+            <h2 class="about-title mb-40">PHOTOCARDS 📸</h2>
+            <div class="products-grid" id="photocardsContainer"></div>
+        </section>
+
+        <section id="merch" class="section">
+            <button class="back-btn" onclick="showSection('categories')">← BACK TO CATEGORIES</button>
+            <h2 class="about-title mb-40">MERCH & GOODS 🎁</h2>
+            <div class="products-grid" id="merchContainer"></div>
+        </section>
+
+        <!-- SECTION 7: HOW TO ORDER -->
+        <section id="howto" class="section">
+            <button class="back-btn" onclick="showSection('home')">← BACK TO HOME</button>
+            
+            <h2 class="about-title mb-40">HOW TO ORDER 📝</h2>
+            
+            <div class="steps-container">
+                <div class="step">
+                    <div class="step-number">1</div>
+                    <h3 class="step-title">KLIK START</h3>
+                    <p class="step-desc">Klik tombol "START SHOPPING" di homepage</p>
+                </div>
+                
+                <div class="step">
+                    <div class="step-number">2</div>
+                    <h3 class="step-title">PILIH KATEGORI</h3>
+                    <p class="step-desc">Pilih kategori: Album K-Pop, Light Stick, Photocard, atau Merch & Goods</p>
+                </div>
+                
+                <div class="step">
+                    <div class="step-number">3</div>
+                    <h3 class="step-title">PILIH BARANG & VARIAN</h3>
+                    <p class="step-desc">Pilih barang yang ingin dibeli, pilih varian jika ada. Anda bisa Chat Penjual untuk bertanya</p>
+                </div>
+                
+                <div class="step">
+                    <div class="step-number">4</div>
+                    <h3 class="step-title">TAMBAH KE KERANJANG / BELI LANGSUNG</h3>
+                    <p class="step-desc">Klik "ADD TO CART" untuk menambahkan ke keranjang atau "BUY NOW" untuk langsung checkout</p>
+                </div>
+                
+                <div class="step">
+                    <div class="step-number">5</div>
+                    <h3 class="step-title">PILIH PENGIRIMAN & BAYAR</h3>
+                    <p class="step-desc">Pilih kurir (JNE, JNT, SICEPAT, dll), layanan (Reguler, Instant, dll), dan metode pembayaran. Gunakan voucher gratis ongkir jika ada!</p>
+                </div>
+                
+                <div class="step">
+                    <div class="step-number">6</div>
+                    <h3 class="step-title">TRACK ORDER</h3>
+                    <p class="step-desc">Gunakan fitur "TRACK ORDER" untuk memantau status pesanan Anda</p>
+                </div>
+            </div>
+
+            <!-- Contact Information -->
+            <div class="contact-info">
+                <h2 class="about-title">CONTACT US 📞</h2>
+                <div class="contact-grid">
+                    <div class="contact-item">
+                        <span class="contact-icon">📱</span>
+                        <div class="contact-label">WhatsApp</div>
+                        <div class="contact-value">081222222222</div>
+                    </div>
+                    <div class="contact-item">
+                        <span class="contact-icon">📧</span>
+                        <div class="contact-label">Email</div>
+                        <div class="contact-value">lovelist4s2u@gmail.com</div>
+                    </div>
+                    <div class="contact-item">
+                        <span class="contact-icon">📸</span>
+                        <div class="contact-label">Instagram</div>
+                        <div class="contact-value">@lovelist4u</div>
+                    </div>
+                    <div class="contact-item">
+                        <span class="contact-icon">💬</span>
+                        <div class="contact-label">LINE</div>
+                        <div class="contact-value">@lovelist4u</div>
+                    </div>
+                </div>
+                <button class="chat-seller-btn" onclick="openChat()">💬 CHAT SELLER NOW</button>
+            </div>
+        </section>
+
+        <!-- SECTION 8: PRE-ORDER -->
+        <section id="preorder" class="section">
+            <button class="back-btn" onclick="showSection('home')">← BACK TO HOME</button>
+            
+            <h2 class="about-title mb-40">PRE-ORDER SYSTEM 📅</h2>
+            
+            <div class="po-form">
+                <div class="po-instructions">
+                    <h3 style="color: var(--pink-dark); font-family: 'Montserrat', sans-serif; font-weight: 700; margin-bottom: 15px;">
+                        ⚠️ IMPORTANT: PRE-ORDER RULES
+                    </h3>
+                    <p style="color: var(--gray-dark); line-height: 1.6;">
+                        1. DP 50% saat pre-order, pelunasan ketika barang ready<br>
+                        2. Tidak ada refund untuk DP<br>
+                        3. Estimasi pengiriman 1-3 bulan setelah rilis resmi<br>
+                        4. Semua barang official, sealed, dan good condition<br>
+                        5. Update progress setiap 2 minggu via WhatsApp
+                    </p>
+                </div>
+
+                <h3 style="color: var(--pink-dark); font-family: 'Montserrat', sans-serif; font-weight: 700; margin: 30px 0 20px;">
+                    JOIN PRE-ORDER ✨
+                </h3>
+
+                <div class="form-group">
+                    <label class="form-label">Album yang di PO:</label>
+                    <select class="form-select" id="poAlbum">
+                        <option value="">-- Pilih Album --</option>
+                        <option value="newjeans">NEWJEANS - Upcoming Album</option>
+                        <option value="nct">NCT NEW TEAM - Debut Album</option>
+                        <option value="aespa">AESPA - 4th Mini Album</option>
+                        <option value="lesserafim">LE SSERAFIM - Full Album</option>
+                        <option value="ive">IVE - 3rd Single Album</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">Variant:</label>
+                    <select class="form-select" id="poVariant">
+                        <option value="">-- Pilih Variant --</option>
+                        <option value="random">Random Version</option>
+                        <option value="member">Member Specific</option>
+                        <option value="set">Full Set</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">Quantity:</label>
+                    <input type="number" class="form-input" id="poQuantity" min="1" value="1">
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">Notes (Member Request, etc):</label>
+                    <textarea class="form-textarea" id="poNotes" rows="3"></textarea>
+                </div>
+
+                <div class="contact-links">
+                    <a href="https://wa.me/6281222222222?text=Halo%20LOVELIST,%20saya%20mau%20PO%20K-Pop%20Album" 
+                       class="contact-btn" target="_blank">
+                        📱 JOIN VIA WHATSAPP
+                    </a>
+                    <a href="http://line.me/ti/p/~@lovelist4u" 
+                       class="contact-btn" target="_blank">
+                        💬 JOIN VIA LINE
+                    </a>
+                </div>
+
+                <p style="text-align: center; color: var(--gray-dark); margin-top: 30px;">
+                    ⚡ Join Group WhatsApp PO untuk update terbaru dan diskusi dengan member lain!
+                </p>
+            </div>
+        </section>
+    </div>
+
+    <!-- MODALS -->
+    <!-- CART MODAL -->
+    <div id="cartModal" class="modal">
+        <div class="modal-content">
+            <button class="close-modal" onclick="hideCart()">✕</button>
+            <h2 class="cart-header">🛒 YOUR SHOPPING CART</h2>
+            
+            <div id="cartItems" class="cart-items">
+                <!-- Cart items will be loaded here -->
+            </div>
+            
+            <div style="text-align: right; margin: 20px 0;">
+                <label style="color: var(--pink-dark); font-family: 'Montserrat', sans-serif; font-weight: 600;">
+                    <input type="checkbox" id="selectAll" onchange="selectAllItems()" style="margin-right: 10px;">
+                    SELECT ALL ITEMS
+                </label>
+            </div>
+            
+            <div class="voucher-section">
+                <h3 style="color: var(--pink-dark); font-family: 'Montserrat', sans-serif; font-weight: 700; font-size: 18px;">
+                    🎁 VOUCHER & FREE SHIPPING
+                </h3>
+                <div class="voucher-input">
+                    <input type="text" id="voucherCode" placeholder="Enter voucher code (ex: LOVEFREEONGKIR)">
+                    <button class="apply-voucher" onclick="applyVoucher()">APPLY</button>
+                </div>
+                <div id="voucherMessage" style="margin-top: 10px;"></div>
+            </div>
+            
+            <button class="pixel-btn" onclick="checkout()" style="width: 100%; margin-top: 20px;">
+                🚀 CHECKOUT SELECTED ITEMS
+            </button>
+        </div>
+    </div>
+
+    <!-- CHECKOUT MODAL -->
+    <div id="checkoutModal" class="modal">
+        <div class="modal-content">
+            <button class="close-modal" onclick="hideCheckout()">✕</button>
+            <h2 class="cart-header">💰 CHECKOUT</h2>
+            
+            <div class="checkout-container">
+                <!-- Left: Form -->
+                <div class="form-section">
+                    <h3 class="form-title">SHIPPING DETAILS</h3>
+                    
+                    <div class="form-group">
+                        <label class="form-label">Full Name:</label>
+                        <input type="text" class="form-input" id="checkoutName" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="form-label">WhatsApp Number:</label>
+                        <input type="tel" class="form-input" id="checkoutPhone" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="form-label">Shipping Address:</label>
+                        <textarea class="form-textarea" id="checkoutAddress" rows="3" required></textarea>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="form-label">Courier:</label>
+                        <div class="courier-grid">
+                            <div class="courier-option" data-value="jne">JNE</div>
+                            <div class="courier-option" data-value="jnt">J&T</div>
+                            <div class="courier-option" data-value="sicepat">SICEPAT</div>
+                            <div class="courier-option" data-value="ninja">NINJA</div>
+                            <div class="courier-option" data-value="pos">POS INDONESIA</div>
+                            <div class="courier-option" data-value="anteraja">ANTERAJA</div>
+                            <div class="courier-option" data-value="grab">GRAB</div>
+                            <div class="courier-option" data-value="gosend">GO-SEND</div>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="form-label">Service Type:</label>
+                        <select class="form-select" id="serviceType">
+                            <option value="reguler">Reguler (3-7 days)</option>
+                            <option value="ekonomi">Ekonomi (7-14 days)</option>
+                            <option value="express">Express (1-3 days)</option>
+                            <option value="sameday">Same Day Delivery</option>
+                            <option value="instant">Instant (2-4 hours)</option>
+                            <option value="kargo">Kargo (Besar/Berat)</option>
+                        </select>
+                    </div>
+                    
+                    <h3 class="form-title mt-20">PAYMENT METHOD</h3>
+                    <div class="bank-grid">
+                        <div class="bank-option" data-value="bca">BCA</div>
+                        <div class="bank-option" data-value="mandiri">MANDIRI</div>
+                        <div class="bank-option" data-value="bni">BNI</div>
+                        <div class="bank-option" data-value="bri">BRI</div>
+                        <div class="bank-option" data-value="cimb">CIMB NIAGA</div>
+                        <div class="bank-option" data-value="permata">PERMATA</div>
+                        <div class="bank-option" data-value="danamon">DANAMON</div>
+                        <div class="bank-option" data-value="maybank">MAYBANK</div>
+                        <div class="bank-option" data-value="muamalat">MUAMALAT</div>
+                        <div class="bank-option" data-value="bsi">BSI</div>
+                        <div class="bank-option" data-value="dana">DANA</div>
+                        <div class="bank-option" data-value="ovo">OVO</div>
+                        <div class="bank-option" data-value="gopay">GOPAY</div>
+                        <div class="bank-option" data-value="shopeepay">SHOPEEPAY</div>
+                        <div class="bank-option" data-value="linkaja">LINKAJA</div>
+                    </div>
+                    
+                    <div class="form-group mt-20">
+                        <label class="form-label">Payment Notes:</label>
+                        <textarea class="form-textarea" id="paymentNotes" rows="2" placeholder="Transfer atas nama, etc"></textarea>
+                    </div>
+                </div>
+                
+                <!-- Right: Order Summary -->
+                <div class="summary-section">
+                    <h3 class="form-title">ORDER SUMMARY</h3>
+                    
+                    <div id="checkoutItems">
+                        <!-- Selected items will be shown here -->
+                    </div>
+                    
+                    <div class="summary-item">
+                        <span>Subtotal Products:</span>
+                        <span id="subtotalProducts">RP 0</span>
+                    </div>
+                    
+                    <div class="summary-item">
+                        <span>Shipping Cost:</span>
+                        <span id="shippingCost">RP 0</span>
+                    </div>
+                    
+                    <div class="summary-item">
+                        <span>Service Fee:</span>
+                        <span id="serviceFee">RP 2.500</span>
+                    </div>
+                    
+                    <div class="summary-item">
+                        <span>Voucher Discount:</span>
+                        <span id="voucherDiscount">- RP 0</span>
+                    </div>
+                    
+                    <div class="summary-total">
+                        <span>TOTAL PAYMENT:</span>
+                        <span id="totalPayment">RP 0</span>
+                    </div>
+                    
+                    <div id="freeShippingNote" class="free-shipping" style="display: none;">
+                        🎉 FREE SHIPPING APPLIED!
+                    </div>
+                    
+                    <button class="pixel-btn mt-20" onclick="processPayment()" style="width: 100%;">
+                        💳 CONFIRM & PAY NOW
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ORDER CONFIRMATION MODAL -->
+    <div id="orderConfirmModal" class="modal">
+        <div class="modal-content">
+            <button class="close-modal" onclick="hideOrderConfirm()">✕</button>
+            <h2 class="cart-header">✅ ORDER CONFIRMED!</h2>
+            
+            <div class="order-id-warning">
+                <h3 style="color: var(--pink-dark); font-family: 'Montserrat', sans-serif; font-weight: 700; margin-bottom: 15px;">
+                    ⚠️ IMPORTANT: SAVE YOUR ORDER ID!
+                </h3>
+                <p style="color: var(--gray-dark); margin-bottom: 15px;">
+                    Please save/copy your Order ID to track your order status:
+                </p>
+                <div class="order-id" id="generatedOrderId">LOADING...</div>
+                <button class="copy-btn" onclick="copyOrderId()">📋 COPY ORDER ID</button>
+            </div>
+            
+            <div style="text-align: center; padding: 30px;">
+                <div style="font-size: 60px; color: var(--pink-medium); margin-bottom: 20px;">🎉</div>
+                <p style="color: var(--gray-dark); font-size: 18px; margin-bottom: 20px;">
+                    Thank you for your order! Your items will be processed soon.
+                </p>
+                <p style="color: var(--gray-dark);">
+                    Use the <span class="highlight">"TRACK ORDER"</span> button on homepage to check your order status.
+                </p>
+                
+                <div class="contact-links mt-40">
+                    <a href="https://wa.me/6281222222222" class="contact-btn" target="_blank">
+                        📱 CONTACT US ON WHATSAPP
+                    </a>
+                    <a href="http://line.me/ti/p/~@lovelist4u" class="contact-btn" target="_blank">
+                        💬 CONTACT US ON LINE
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- TRACK ORDER MODAL -->
+    <div id="trackOrderModal" class="modal">
+        <div class="modal-content">
+            <button class="close-modal" onclick="hideTrackOrder()">✕</button>
+            <h2 class="cart-header">📦 TRACK YOUR ORDER</h2>
+            
+            <div class="track-order-form">
+                <p style="color: var(--gray-dark); margin-bottom: 20px;">
+                    Enter your Order ID to track your order status:
+                </p>
+                
+                <input type="text" class="track-input" id="trackOrderId" 
+                       placeholder="Example: LST-2024-001234">
+                
+                <button class="pixel-btn" onclick="trackOrder()" style="width: 80%;">
+                    🔍 TRACK ORDER
+                </button>
+                
+                <div id="trackResult" style="margin-top: 30px; text-align: left; display: none;">
+                    <h3 style="color: var(--pink-dark); font-family: 'Montserrat', sans-serif; font-weight: 700; margin-bottom: 15px;">
+                        ORDER STATUS
+                    </h3>
+                    <div id="trackDetails"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- CHAT MODAL -->
+    <div id="chatModal" class="modal">
+        <div class="modal-content" style="max-width: 500px;">
+            <button class="close-modal" onclick="hideChat()">✕</button>
+            <h2 class="cart-header">💬 CHAT WITH SELLER</h2>
+            
+            <div class="chat-container">
+                <div class="chat-messages" id="chatMessages">
+                    <div style="color: var(--gray-dark); text-align: center; padding: 20px;">
+                        Start chatting with LOVELIST seller!
+                    </div>
+                    <div style="background: rgba(236, 64, 122, 0.1); padding: 10px; margin: 10px 0; border-radius: 10px; border: 1px solid rgba(236, 64, 122, 0.2);">
+                        <strong style="color: var(--pink-dark);">LOVELIST Seller:</strong> Hi! Ada yang bisa saya bantu? Tanya tentang stock, kondisi barang, atau PO bisa disini! 😊
+                    </div>
+                </div>
+                
+                <div class="chat-input-area">
+                    <input type="text" class="chat-input" id="chatInput" 
+                           placeholder="Type your message here..." 
+                           onkeypress="if(event.key === 'Enter') sendChat()">
+                    <button class="send-btn" onclick="sendChat()">SEND</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // === PRODUCT DATABASE ===
+        const products = {
+            albums: [
+                {
+                    id: 1,
+                    name: "NEWJEANS 2ND EP 'GET UP' (A VERSION)",
+                    image: "https://images.unsplash.com/photo-1511379938547-c1f69419868d?w=400&h=400&fit=crop&crop=center",
+                    basePrice: 321200,
+                    variants: [
+                        { name: "A Version", price: 321200 },
+                        { name: "A Version + Poster", price: 350000 },
+                        { name: "A Version + Photocard Set", price: 450000 }
+                    ]
+                },
+                {
+                    id: 2,
+                    name: "NEWJEANS 'GET UP' (BUNNY BEACH BAG VER.)",
+                    image: "https://images.unsplash.com/photo-1514525253161-7a46d19cd819?w=400&h=400&fit=crop&crop=center",
+                    basePrice: 396000,
+                    variants: [
+                        { name: "Standard", price: 396000 },
+                        { name: "With Extra Photocard", price: 425000 }
+                    ]
+                },
+                {
+                    id: 3,
+                    name: "LE SSERAFIM - 1ST SINGLE [SPAGHETTI]",
+                    image: "https://images.unsplash.com/photo-1477233534935-f5e6fe7c1159?w=400&h=400&fit=crop&crop=center",
+                    basePrice: 255200,
+                    variants: [
+                        { name: "Standard Edition", price: 255200 },
+                        { name: "Special Edition", price: 300000 }
+                    ]
+                },
+                {
+                    id: 4,
+                    name: "MARK - THE FIRSTFRUIT (FIRST JUICE VER.)",
+                    image: "https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?w=400&h=400&fit=crop&crop=center",
+                    basePrice: 325599,
+                    variants: [
+                        { name: "First Juice Version", price: 325599 },
+                        { name: "Limited Edition", price: 400000 }
+                    ]
+                },
+                {
+                    id: 5,
+                    name: "NCT WISH - SINGLE [WISH] (WICHU VER.)",
+                    image: "https://images.unsplash.com/photo-1508700115892-45ecd05ae2ad?w=400&h=400&fit=crop&crop=center",
+                    basePrice: 385900,
+                    variants: [
+                        { name: "Wichu Version", price: 385900 },
+                        { name: "Wichu Version + POB", price: 450000 }
+                    ]
+                },
+                {
+                    id: 6,
+                    name: "BTS - PROOF COLLECTORS EDITION",
+                    image: "https://images.unsplash.com/photo-1493225457124-a3eb161ffa5f?w=400&h=400&fit=crop&crop=center",
+                    basePrice: 550000,
+                    variants: [
+                        { name: "Collector's Edition", price: 550000 },
+                        { name: "Collector's Edition + Photobook", price: 650000 }
+                    ]
+                }
+            ],
+            lightsticks: [
+                {
+                    id: 9,
+                    name: "AESPA OFFICIAL LIGHT STICK VER.2",
+                    image: "https://images.unsplash.com/photo-1526170375885-4d8ecf77b99f?w=400&h=400&fit=crop&crop=center",
+                    basePrice: 945750,
+                    variants: [
+                        { name: "Standard", price: 945750 },
+                        { name: "With Batteries", price: 970000 },
+                        { name: "With Case", price: 1050000 }
+                    ]
+                },
+                {
+                    id: 10,
+                    name: "NEWJEANS OFFICIAL LIGHTSTICK",
+                    image: "https://images.unsplash.com/photo-1579546929662-711aa81148cf?w=400&h=400&fit=crop&crop=center",
+                    basePrice: 886200,
+                    variants: [
+                        { name: "Standard", price: 886200 },
+                        { name: "With Strap", price: 920000 }
+                    ]
+                },
+                {
+                    id: 11,
+                    name: "ILLIT OFFICIAL LIGHTSTICK",
+                    image: "https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=400&h=400&fit=crop&crop=center",
+                    basePrice: 884640,
+                    variants: [
+                        { name: "Standard", price: 884640 }
+                    ]
+                },
+                {
+                    id: 12,
+                    name: "SEVENTEEN LIGHTSTICK VER.3",
+                    image: "https://images.unsplash.com/photo-1563013544-824ae1b704d3?w=400&h=400&fit=crop&crop=center",
+                    basePrice: 932170,
+                    variants: [
+                        { name: "Version 3", price: 932170 },
+                        { name: "Version 3 + Carabiner", price: 960000 }
+                    ]
+                },
+                {
+                    id: 13,
+                    name: "BLACKPINK OFFICIAL LIGHTSTICK",
+                    image: "https://images.unsplash.com/photo-1516035069371-29a1b244cc32?w=400&h=400&fit=crop&crop=center",
+                    basePrice: 850000,
+                    variants: [
+                        { name: "Version 2", price: 850000 },
+                        { name: "Version 2 + Batteries", price: 880000 }
+                    ]
+                }
+            ],
+            photocards: [
+                {
+                    id: 16,
+                    name: "PHOTOCARD GISELE AESPA",
+                    image: "https://images.unsplash.com/photo-1544005313-94ddf0286df2?w=400&h=400&fit=crop&crop=face",
+                    basePrice: 45000,
+                    variants: [
+                        { name: "Random", price: 45000 },
+                        { name: "GISELE Only", price: 85000 },
+                        { name: "Set of 4", price: 300000 }
+                    ]
+                },
+                {
+                    id: 17,
+                    name: "PHOTOCARD NCT SET",
+                    image: "https://images.unsplash.com/photo-1517841905240-472988babdf9?w=400&h=400&fit=crop&crop=face",
+                    basePrice: 20000,
+                    variants: [
+                        { name: "Random 1 PC", price: 20000 },
+                        { name: "Member Choice", price: 125000 },
+                        { name: "Full Set (23 Members)", price: 2500000 }
+                    ]
+                },
+                {
+                    id: 18,
+                    name: "PHOTOCARD JENO, MARK, HAECHAN",
+                    image: "https://images.unsplash.com/photo-1494790108755-2616b612b786?w=400&h=400&fit=crop&crop=face",
+                    basePrice: 25000,
+                    variants: [
+                        { name: "Random 1", price: 25000 },
+                        { name: "JENO Only", price: 85000 },
+                        { name: "All 3", price: 200000 }
+                    ]
+                },
+                {
+                    id: 19,
+                    name: "PHOTOCARD BTS JUNGKOOK",
+                    image: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=400&h=400&fit=crop&crop=face",
+                    basePrice: 75000,
+                    variants: [
+                        { name: "Random Version", price: 75000 },
+                        { name: "Specific Version", price: 120000 }
+                    ]
+                },
+                {
+                    id: 20,
+                    name: "PHOTOCARD TWICE SET",
+                    image: "https://images.unsplash.com/photo-1488426862026-3ee34a7d66df?w=400&h=400&fit=crop&crop=face",
+                    basePrice: 30000,
+                    variants: [
+                        { name: "Random 1 PC", price: 30000 },
+                        { name: "Member Choice", price: 100000 },
+                        { name: "Full Set (9 Members)", price: 800000 }
+                    ]
+                }
+            ],
+            merch: [
+                {
+                    id: 23,
+                    name: "JAEMIN PHOTOBOOK NARCISSISM",
+                    image: "https://images.unsplash.com/photo-1544716278-ca5e3f4abd8c?w=400&h=400&fit=crop&crop=center",
+                    basePrice: 899000,
+                    variants: [
+                        { name: "Photobook Ver.", price: 899000 },
+                        { name: "Pink Ver.", price: 1299000 },
+                        { name: "Hat Ver.", price: 650000 },
+                        { name: "All 3 Versions", price: 2500000 }
+                    ]
+                },
+                {
+                    id: 24,
+                    name: "OFFICIAL DOLL - CHEETAH LEE",
+                    image: "https://images.unsplash.com/photo-1560961913-76d4c3c7c983?w=400&h=400&fit=crop&crop=center",
+                    basePrice: 250000,
+                    variants: [
+                        { name: "10cm", price: 250000 },
+                        { name: "15cm", price: 350000 },
+                        { name: "With Outfit", price: 450000 }
+                    ]
+                },
+                {
+                    id: 25,
+                    name: "NCT WISH WEVERSE MEMBERSHIP",
+                    image: "https://images.unsplash.com/photo-1518709268805-4e9042af2176?w=400&h=400&fit=crop&crop=center",
+                    basePrice: 368000,
+                    variants: [
+                        { name: "3 Months", price: 368000 },
+                        { name: "6 Months", price: 650000 },
+                        { name: "1 Year", price: 1200000 }
+                    ]
+                },
+                {
+                    id: 26,
+                    name: "BTS BT21 PLUSH SET",
+                    image: "https://images.unsplash.com/photo-1578632749014-ca77efd052eb?w=400&h=400&fit=crop&crop=center",
+                    basePrice: 750000,
+                    variants: [
+                        { name: "Single Plush", price: 150000 },
+                        { name: "Set of 3", price: 400000 },
+                        { name: "Full Set (8 Characters)", price: 1200000 }
+                    ]
+                },
+                {
+                    id: 27,
+                    name: "BLACKPINK HOODIE OFFICIAL",
+                    image: "https://images.unsplash.com/photo-1556821840-3a63f95609a7?w=400&h=400&fit=crop&crop=center",
+                    basePrice: 450000,
+                    variants: [
+                        { name: "Size S", price: 450000 },
+                        { name: "Size M", price: 450000 },
+                        { name: "Size L", price: 450000 },
+                        { name: "Size XL", price: 450000 }
+                    ]
+                }
+            ]
+        };
+
+        // === APP STATE ===
+        let cart = JSON.parse(localStorage.getItem('lovelist_cart')) || [];
+        let orders = JSON.parse(localStorage.getItem('lovelist_orders')) || [];
+        let currentCategory = '';
+        let selectedBank = '';
+        let selectedCourier = '';
+        let freeShippingApplied = false;
+        let voucherUsed = false;
+
+        // === INITIALIZE ===
+        document.addEventListener('DOMContentLoaded', () => {
+            updateCartCount();
+            initializeEventListeners();
+            loadHomeProducts();
+            
+            // Load sample orders if none
+            if (orders.length === 0) {
+                orders = [
+                    {
+                        id: 'LST-2024-001001',
+                        date: new Date().toISOString(),
+                        items: [{name: "NEWJEANS ALBUM", price: 321200, quantity: 1}],
+                        total: 321200,
+                        status: 'processed',
+                        tracking: 'JNE1234567890'
+                    }
+                ];
+                localStorage.setItem('lovelist_orders', JSON.stringify(orders));
+            }
+            
+            // Create floating hearts
+            createFloatingHearts();
+            
+            console.log('💖 LOVELIST Pink & White Theme Loaded!');
+        });
+
+        function createFloatingHearts() {
+            const heartsBg = document.querySelector('.hearts-bg');
+            const hearts = ['💖', '💗', '💓', '💕', '💘', '💝', '💞', '✨', '🌟', '🎀'];
+            
+            for (let i = 0; i < 20; i++) {
+                const heart = document.createElement('div');
+                heart.textContent = hearts[Math.floor(Math.random() * hearts.length)];
+                heart.style.position = 'absolute';
+                heart.style.left = Math.random() * 100 + 'vw';
+                heart.style.top = Math.random() * 100 + 'vh';
+                heart.style.fontSize = (Math.random() * 20 + 15) + 'px';
+                heart.style.opacity = Math.random() * 0.5 + 0.3;
+                heart.style.animation = `floatHearts ${Math.random() * 20 + 10}s infinite linear`;
+                heart.style.animationDelay = Math.random() * 5 + 's';
+                heartsBg.appendChild(heart);
+            }
+        }
+
+        function initializeEventListeners() {
+            // Bank selection
+            document.querySelectorAll('.bank-option').forEach(bank => {
+                bank.addEventListener('click', () => {
+                    document.querySelectorAll('.bank-option').forEach(b => b.classList.remove('selected'));
+                    bank.classList.add('selected');
+                    selectedBank = bank.dataset.value;
+                });
+            });
+            
+            // Courier selection
+            document.querySelectorAll('.courier-option').forEach(courier => {
+                courier.addEventListener('click', () => {
+                    document.querySelectorAll('.courier-option').forEach(c => c.classList.remove('selected'));
+                    courier.classList.add('selected');
+                    selectedCourier = courier.dataset.value;
+                });
+            });
+        }
+
+        // === NAVIGATION ===
+        function showSection(sectionId) {
+            document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+            document.getElementById(sectionId).classList.add('active');
+            
+            // Load products if it's a product section
+            if (['albums', 'lightsticks', 'photocards', 'merch'].includes(sectionId)) {
+                loadProducts(sectionId);
+            }
+            
+            // Hide all modals
+            hideAllModals();
+            
+            // Scroll to top
+            window.scrollTo(0, 0);
+        }
+
+        function showCategory(categoryId) {
+            currentCategory = categoryId;
+            showSection(categoryId);
+        }
+
+        function hideAllModals() {
+            document.querySelectorAll('.modal').forEach(m => m.classList.remove('active'));
+        }
+
+        // === LOAD PRODUCTS FOR HOMEPAGE ===
+        function loadHomeProducts() {
+            const container = document.getElementById('homeProducts');
+            if (!container) return;
+            
+            container.innerHTML = '';
+            
+            // Get 4 random products from different categories
+            const allProducts = [];
+            Object.keys(products).forEach(category => {
+                products[category].slice(0, 2).forEach(product => {
+                    allProducts.push({...product, category});
+                });
+            });
+            
+            // Shuffle and take 4
+            const shuffled = allProducts.sort(() => 0.5 - Math.random());
+            const selectedProducts = shuffled.slice(0, 4);
+            
+            selectedProducts.forEach(product => {
+                const productCard = document.createElement('div');
+                productCard.className = 'product-card';
+                
+                const minPrice = Math.min(...product.variants.map(v => v.price));
+                const maxPrice = Math.max(...product.variants.map(v => v.price));
+                const priceRange = minPrice === maxPrice ? 
+                    `RP ${minPrice.toLocaleString()}` : 
+                    `RP ${minPrice.toLocaleString()} - ${maxPrice.toLocaleString()}`;
+                
+                productCard.innerHTML = `
+                    <div class="product-image">
+                        <img src="${product.image}" alt="${product.name}" loading="lazy">
+                    </div>
+                    <h3 class="product-name">${product.name}</h3>
+                    <div class="product-price">${priceRange}</div>
+                    
+                    ${product.variants.length > 1 ? `
+                        <div class="variant-selector">
+                            <label class="variant-label">Select Variant:</label>
+                            <select class="variant-dropdown" id="variant-${product.id}">
+                                ${product.variants.map((variant, index) => `
+                                    <option value="${index}">${variant.name} - RP ${variant.price.toLocaleString()}</option>
+                                `).join('')}
+                            </select>
+                        </div>
+                    ` : ''}
+                    
+                    <div class="product-actions">
+                        <button class="btn-chat" onclick="openChat('${product.name}')">
+                            💬 CHAT SELLER
+                        </button>
+                        <div class="action-row">
+                            <button class="btn-add" onclick="addToCart(${product.id}, '${product.category}')">
+                                🛒 ADD TO CART
+                            </button>
+                            <button class="btn-buy" onclick="buyNow(${product.id}, '${product.category}')">
+                                💳 BUY NOW
+                            </button>
+                        </div>
+                    </div>
+                `;
+                
+                container.appendChild(productCard);
+            });
+        }
+
+        // === LOAD PRODUCTS FOR CATEGORY PAGES ===
+        function loadProducts(categoryId) {
+            const container = document.getElementById(categoryId + 'Container');
+            if (!container) return;
+            
+            container.innerHTML = '';
+            const categoryProducts = products[categoryId] || [];
+            
+            categoryProducts.forEach(product => {
+                const productCard = document.createElement('div');
+                productCard.className = 'product-card';
+                
+                const minPrice = Math.min(...product.variants.map(v => v.price));
+                const maxPrice = Math.max(...product.variants.map(v => v.price));
+                const priceRange = minPrice === maxPrice ? 
+                    `RP ${minPrice.toLocaleString()}` : 
+                    `RP ${minPrice.toLocaleString()} - ${maxPrice.toLocaleString()}`;
+                
+                productCard.innerHTML = `
+                    <div class="product-image">
+                        <img src="${product.image}" alt="${product.name}" loading="lazy">
+                    </div>
+                    <h3 class="product-name">${product.name}</h3>
+                    <div class="product-price">${priceRange}</div>
+                    
+                    ${product.variants.length > 1 ? `
+                        <div class="variant-selector">
+                            <label class="variant-label">Select Variant:</label>
+                            <select class="variant-dropdown" id="variant-${product.id}">
+                                ${product.variants.map((variant, index) => `
+                                    <option value="${index}">${variant.name} - RP ${variant.price.toLocaleString()}</option>
+                                `).join('')}
+                            </select>
+                        </div>
+                    ` : ''}
+                    
+                    <div class="product-actions">
+                        <button class="btn-chat" onclick="openChat('${product.name}')">
+                            💬 CHAT SELLER
+                        </button>
+                        <div class="action-row">
+                            <button class="btn-add" onclick="addToCart(${product.id}, '${categoryId}')">
+                                🛒 ADD TO CART
+                            </button>
+                            <button class="btn-buy" onclick="buyNow(${product.id}, '${categoryId}')">
+                                💳 BUY NOW
+                            </button>
+                        </div>
+                    </div>
+                `;
+                
+                container.appendChild(productCard);
+            });
+        }
+
+        // === CART FUNCTIONS ===
+        function addToCart(productId, categoryId) {
+            const product = products[categoryId].find(p => p.id === productId);
+            if (!product) return;
+            
+            const variantSelect = document.getElementById(`variant-${productId}`);
+            const variantIndex = variantSelect ? variantSelect.value : 0;
+            const selectedVariant = product.variants[variantIndex];
+            
+            // Check if already in cart
+            const existingIndex = cart.findIndex(item => 
+                item.id === productId && 
+                item.variantName === selectedVariant.name
+            );
+            
+            if (existingIndex >= 0) {
+                cart[existingIndex].quantity += 1;
+            } else {
+                cart.push({
+                    id: productId,
+                    name: product.name,
+                    image: product.image,
+                    variantName: selectedVariant.name,
+                    price: selectedVariant.price,
+                    quantity: 1,
+                    selected: true,
+                    category: categoryId
+                });
+            }
+            
+            saveCart();
+            updateCartCount();
+            showNotification('Added to cart! 🛒');
+            
+            // Refresh cart if open
+            if (document.getElementById('cartModal').classList.contains('active')) {
+                displayCart();
+            }
+        }
+
+        function buyNow(productId, categoryId) {
+            addToCart(productId, categoryId);
+            showCart();
+        }
+
+        function showCart() {
+            hideAllModals();
+            document.getElementById('cartModal').classList.add('active');
+            displayCart();
+        }
+
+        function hideCart() {
+            document.getElementById('cartModal').classList.remove('active');
+        }
+
+        function displayCart() {
+            const cartItems = document.getElementById('cartItems');
+            if (!cartItems) return;
+            
+            if (cart.length === 0) {
+                cartItems.innerHTML = `
+                    <div style="text-align: center; padding: 40px; color: var(--gray-dark);">
+                        <div style="font-size: 60px; margin-bottom: 20px;">🛒</div>
+                        Your cart is empty!
+                    </div>
+                `;
+                return;
+            }
+            
+            cartItems.innerHTML = '';
+            let hasSelected = false;
+            
+            cart.forEach((item, index) => {
+                const itemTotal = item.price * item.quantity;
+                hasSelected = hasSelected || item.selected;
+                
+                const cartItem = document.createElement('div');
+                cartItem.className = 'cart-item';
+                cartItem.innerHTML = `
+                    <div class="cart-item-info">
+                        <input type="checkbox" class="cart-checkbox" 
+                               ${item.selected ? 'checked' : ''}
+                               onchange="toggleCartItem(${index}, this.checked)">
+                        <img src="${item.image}" alt="${item.name}" style="width: 60px; height: 60px; object-fit: cover; border-radius: 10px; border: 2px solid rgba(236, 64, 122, 0.1);">
+                        <div>
+                            <div class="cart-item-name">${item.name}</div>
+                            <div class="cart-item-variant">
+                                ${item.variantName} × ${item.quantity}
+                            </div>
+                        </div>
+                    </div>
+                    <div class="cart-actions">
+                        <span class="cart-item-price">RP ${itemTotal.toLocaleString()}</span>
+                        <button onclick="removeFromCart(${index})" style="
+                            background: linear-gradient(135deg, rgba(236, 64, 122, 0.1) 0%, rgba(216, 27, 96, 0.1) 100%);
+                            color: var(--pink-dark);
+                            border: 2px solid rgba(236, 64, 122, 0.2);
+                            padding: 8px 15px;
+                            margin-left: 10px;
+                            cursor: pointer;
+                            font-family: 'Montserrat', sans-serif;
+                            font-weight: 600;
+                            font-size: 12px;
+                            border-radius: 8px;
+                            transition: all 0.3s;
+                        " onmouseover="this.style.background='linear-gradient(135deg, var(--pink-medium) 0%, var(--pink-dark) 100%)'; this.style.color='white'" 
+                        onmouseout="this.style.background='linear-gradient(135deg, rgba(236, 64, 122, 0.1) 0%, rgba(216, 27, 96, 0.1) 100%)'; this.style.color='var(--pink-dark)'">X</button>
+                    </div>
+                `;
+                
+                cartItems.appendChild(cartItem);
+            });
+            
+            document.getElementById('selectAll').checked = hasSelected && cart.every(item => item.selected);
+        }
+
+        function toggleCartItem(index, selected) {
+            cart[index].selected = selected;
+            saveCart();
+            displayCart();
+        }
+
+        function selectAllItems() {
+            const selectAll = document.getElementById('selectAll').checked;
+            cart.forEach(item => item.selected = selectAll);
+            saveCart();
+            displayCart();
+        }
+
+        function removeFromCart(index) {
+            cart.splice(index, 1);
+            saveCart();
+            updateCartCount();
+            displayCart();
+            showNotification('Item removed from cart');
+        }
+
+        function saveCart() {
+            localStorage.setItem('lovelist_cart', JSON.stringify(cart));
+        }
+
+        function updateCartCount() {
+            const totalItems = cart.reduce((sum, item) => sum + item.quantity, 0);
+            document.getElementById('cartCount').textContent = totalItems;
+        }
+
+        // === VOUCHER SYSTEM ===
+        function applyVoucher() {
+            const voucherCode = document.getElementById('voucherCode').value.toUpperCase();
+            const voucherMessage = document.getElementById('voucherMessage');
+            
+            if (voucherCode === 'LOVEFREEONGKIR') {
+                freeShippingApplied = true;
+                voucherUsed = true;
+                voucherMessage.innerHTML = `
+                    <span class="free-shipping">🎉 FREE SHIPPING APPLIED! (Max. RP 30,000)</span>
+                `;
+                showNotification('Free shipping voucher applied! 🚚');
+            } else if (voucherCode === 'LOVELIST10') {
+                voucherUsed = true;
+                voucherMessage.innerHTML = `
+                    <span style="color: var(--pink-dark); font-weight: 600;">✅ 10% DISCOUNT APPLIED!</span>
+                `;
+                showNotification('10% discount applied! 💰');
+            } else if (voucherCode) {
+                voucherMessage.innerHTML = `
+                    <span style="color: var(--gray-dark);">❌ Invalid voucher code</span>
+                `;
+            }
+        }
+
+        // === CHECKOUT FUNCTIONS ===
+        function checkout() {
+            const selectedItems = cart.filter(item => item.selected);
+            
+            if (selectedItems.length === 0) {
+                showNotification('Please select items to checkout!');
+                return;
+            }
+            
+            hideAllModals();
+            document.getElementById('checkoutModal').classList.add('active');
+            updateCheckoutSummary(selectedItems);
+        }
+
+        function hideCheckout() {
+            document.getElementById('checkoutModal').classList.remove('active');
+        }
+
+        function updateCheckoutSummary(selectedItems) {
+            const checkoutItems = document.getElementById('checkoutItems');
+            const subtotalProducts = document.getElementById('subtotalProducts');
+            const shippingCost = document.getElementById('shippingCost');
+            const voucherDiscount = document.getElementById('voucherDiscount');
+            const totalPayment = document.getElementById('totalPayment');
+            const freeShippingNote = document.getElementById('freeShippingNote');
+            
+            // Calculate subtotal
+            let subtotal = selectedItems.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+            
+            // Calculate shipping (simulated)
+            let shipping = 25000; // Base shipping
+            if (selectedCourier === 'jne') shipping = 20000;
+            if (selectedCourier === 'jnt') shipping = 18000;
+            if (selectedCourier === 'sicepat') shipping = 22000;
+            if (selectedCourier === 'pos') shipping = 15000;
+            if (selectedCourier === 'anteraja') shipping = 30000;
+            if (selectedCourier === 'grab' || selectedCourier === 'gosend') shipping = 35000;
+            
+            // Apply free shipping
+            let discount = 0;
+            if (freeShippingApplied && shipping > 0) {
+                discount = Math.min(shipping, 30000);
+                shipping = Math.max(0, shipping - discount);
+            }
+            
+            // Apply 10% discount if voucher used
+            if (voucherUsed && !freeShippingApplied) {
+                discount = subtotal * 0.1;
+            }
+            
+            const serviceFee = 2500;
+            const total = subtotal + shipping + serviceFee - discount;
+            
+            // Update display
+            checkoutItems.innerHTML = '';
+            selectedItems.forEach(item => {
+                const itemDiv = document.createElement('div');
+                itemDiv.className = 'summary-item';
+                itemDiv.innerHTML = `
+                    <span>${item.name} (${item.variantName}) × ${item.quantity}</span>
+                    <span>RP ${(item.price * item.quantity).toLocaleString()}</span>
+                `;
+                checkoutItems.appendChild(itemDiv);
+            });
+            
+            subtotalProducts.textContent = `RP ${subtotal.toLocaleString()}`;
+            shippingCost.textContent = `RP ${shipping.toLocaleString()}`;
+            voucherDiscount.textContent = `- RP ${discount.toLocaleString()}`;
+            totalPayment.textContent = `RP ${total.toLocaleString()}`;
+            
+            freeShippingNote.style.display = freeShippingApplied ? 'block' : 'none';
+        }
+
+        // === PROCESS PAYMENT ===
+        function processPayment() {
+            const name = document.getElementById('checkoutName').value;
+            const phone = document.getElementById('checkoutPhone').value;
+            const address = document.getElementById('checkoutAddress').value;
+            const serviceType = document.getElementById('serviceType').value;
+            
+            if (!name || !phone || !address) {
+                showNotification('Please fill all required fields!');
+                return;
+            }
+            
+            if (!selectedCourier) {
+                showNotification('Please select a courier!');
+                return;
+            }
+            
+            if (!selectedBank) {
+                showNotification('Please select a payment method!');
+                return;
+            }
+            
+            const selectedItems = cart.filter(item => item.selected);
+            
+            // Calculate total
+            let subtotal = selectedItems.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+            let shipping = 25000;
+            if (selectedCourier === 'jne') shipping = 20000;
+            if (selectedCourier === 'jnt') shipping = 18000;
+            if (selectedCourier === 'sicepat') shipping = 22000;
+            
+            let discount = 0;
+            if (freeShippingApplied) {
+                discount = Math.min(shipping, 30000);
+                shipping = Math.max(0, shipping - discount);
+            }
+            
+            const serviceFee = 2500;
+            const total = subtotal + shipping + serviceFee - discount;
+            
+            // Create order
+            const orderId = 'LST-' + new Date().getFullYear() + '-' + 
+                           String(orders.length + 1).padStart(6, '0');
+            
+            const order = {
+                id: orderId,
+                date: new Date().toISOString(),
+                customer: { name, phone, address },
+                courier: selectedCourier.toUpperCase(),
+                service: serviceType,
+                paymentMethod: selectedBank.toUpperCase(),
+                items: selectedItems.map(item => ({
+                    name: item.name,
+                    variant: item.variantName,
+                    price: item.price,
+                    quantity: item.quantity
+                })),
+                subtotal,
+                shipping,
+                serviceFee,
+                discount,
+                total,
+                status: 'pending',
+                tracking: generateTrackingNumber()
+            };
+            
+            orders.push(order);
+            localStorage.setItem('lovelist_orders', JSON.stringify(orders));
+            
+            // Remove purchased items from cart
+            cart = cart.filter(item => !item.selected);
+            saveCart();
+            updateCartCount();
+            
+            // Show confirmation
+            hideCheckout();
+            showOrderConfirmation(orderId);
+        }
+
+        function generateTrackingNumber() {
+            const prefixes = {
+                'jne': 'JNE',
+                'jnt': 'JNT',
+                'sicepat': 'SICEPAT',
+                'ninja': 'NINJA',
+                'pos': 'POS',
+                'anteraja': 'ANTERAJA'
+            };
+            
+            const prefix = prefixes[selectedCourier] || 'TRK';
+            return prefix + Math.random().toString().slice(2, 11);
+        }
+
+        // === ORDER CONFIRMATION ===
+        function showOrderConfirmation(orderId) {
+            document.getElementById('generatedOrderId').textContent = orderId;
+            document.getElementById('orderConfirmModal').classList.add('active');
+        }
+
+        function hideOrderConfirm() {
+            document.getElementById('orderConfirmModal').classList.remove('active');
+            showSection('home');
+        }
+
+        function copyOrderId() {
+            const orderId = document.getElementById('generatedOrderId').textContent;
+            navigator.clipboard.writeText(orderId);
+            showNotification('Order ID copied to clipboard! 📋');
+        }
+
+        // === TRACK ORDER ===
+        function showTrackOrder() {
+            hideAllModals();
+            document.getElementById('trackOrderModal').classList.add('active');
+        }
+
+        function hideTrackOrder() {
+            document.getElementById('trackOrderModal').classList.remove('active');
+        }
+
+        function trackOrder() {
+            const orderId = document.getElementById('trackOrderId').value.toUpperCase();
+            const trackResult = document.getElementById('trackResult');
+            const trackDetails = document.getElementById('trackDetails');
+            
+            const order = orders.find(o => o.id === orderId);
+            
+            if (order) {
+                const statusSteps = {
+                    'pending': ['Order Received', 'Processing', 'Packaging', 'Shipped', 'Delivered'],
+                    'processed': ['Order Received', '✓ Processing', 'Packaging', 'Shipped', 'Delivered'],
+                    'shipped': ['Order Received', '✓ Processing', '✓ Packaging', '✓ Shipped', 'Delivered'],
+                    'delivered': ['✓ Order Received', '✓ Processing', '✓ Packaging', '✓ Shipped', '✓ Delivered']
+                };
+                
+                const steps = statusSteps[order.status] || statusSteps.pending;
+                
+                trackDetails.innerHTML = `
+                    <div style="margin-bottom: 20px;">
+                        <div style="color: var(--pink-dark); margin: 5px 0; font-weight: 600;">
+                            <strong>Order ID:</strong> ${order.id}
+                        </div>
+                        <div style="color: var(--gray-dark); margin: 5px 0;">
+                            <strong>Status:</strong> ${order.status.toUpperCase()}
+                        </div>
+                        <div style="color: var(--gray-dark); margin: 5px 0;">
+                            <strong>Tracking Number:</strong> ${order.tracking}
+                        </div>
+                        <div style="color: var(--gray-dark); margin: 5px 0;">
+                            <strong>Courier:</strong> ${order.courier}
+                        </div>
+                    </div>
+                    
+                    <div style="margin-top: 20px;">
+                        <h4 style="color: var(--pink-dark); margin-bottom: 10px; font-weight: 700;">ORDER TRACKING:</h4>
+                        ${steps.map((step, index) => `
+                            <div style="display: flex; align-items: center; margin: 10px 0;">
+                                <div style="width: 30px; height: 30px; border-radius: 50%; 
+                                     background: ${step.startsWith('✓') ? 'var(--pink-medium)' : 'rgba(236, 64, 122, 0.1)'}; 
+                                     display: flex; align-items: center; justify-content: center; margin-right: 10px;
+                                     color: ${step.startsWith('✓') ? 'white' : 'var(--gray-dark)'};
+                                     border: 2px solid rgba(236, 64, 122, 0.2);
+                                     font-weight: 600;">
+                                    ${step.startsWith('✓') ? '✓' : index + 1}
+                                </div>
+                                <span style="color: ${step.startsWith('✓') ? 'var(--pink-dark)' : 'var(--gray-dark)'}; font-weight: ${step.startsWith('✓') ? '600' : '400'}">
+                                    ${step.replace('✓', '')}
+                                </span>
+                            </div>
+                        `).join('')}
+                    </div>
+                    
+                    <div style="margin-top: 20px; padding: 15px; background: rgba(236, 64, 122, 0.1); border-radius: 10px; border: 1px solid rgba(236, 64, 122, 0.2);">
+                        <strong style="color: var(--pink-dark);">Note:</strong> Tracking updates every 24 hours. Contact us if no update after 3 days.
+                    </div>
+                `;
+                
+                trackResult.style.display = 'block';
+            } else {
+                trackDetails.innerHTML = `
+                    <div style="text-align: center; padding: 20px; color: var(--gray-dark);">
+                        <div style="font-size: 40px; margin-bottom: 10px;">❌</div>
+                        Order ID not found. Please check and try again.
+                    </div>
+                `;
+                trackResult.style.display = 'block';
+            }
+        }
+
+        // === CHAT SYSTEM ===
+        function openChat(productName = '') {
+            hideAllModals();
+            document.getElementById('chatModal').classList.add('active');
+            
+            if (productName) {
+                const chatInput = document.getElementById('chatInput');
+                chatInput.value = `Hi, I want to ask about ${productName}...`;
+                chatInput.focus();
+            }
+        }
+
+        function hideChat() {
+            document.getElementById('chatModal').classList.remove('active');
+        }
+
+        function sendChat() {
+            const chatInput = document.getElementById('chatInput');
+            const chatMessages = document.getElementById('chatMessages');
+            const message = chatInput.value.trim();
+            
+            if (!message) return;
+            
+            // Add user message
+            const userMsg = document.createElement('div');
+            userMsg.style.cssText = `
+                background: rgba(236, 64, 122, 0.1);
+                padding: 10px;
+                margin: 10px 0 10px 20px;
+                border-radius: 10px 0 10px 10px;
+                text-align: right;
+                border: 1px solid rgba(236, 64, 122, 0.2);
+            `;
+            userMsg.innerHTML = `<strong style="color: var(--pink-dark); font-weight: 600;">You:</strong> ${message}`;
+            chatMessages.appendChild(userMsg);
+            
+            // Clear input
+            chatInput.value = '';
+            
+            // Auto-reply (simulated)
+            setTimeout(() => {
+                const replies = [
+                    "Sure! That item is in stock and ready to ship.",
+                    "Yes, all items are official and in good condition.",
+                    "For PO items, we need 50% DP first.",
+                    "Estimated shipping is 3-7 days depending on your location.",
+                    "We have all variants available. Which one are you interested in?",
+                    "Yes, we provide free shipping for orders above RP 500,000.",
+                    "All albums come sealed with official inclusions.",
+                    "We can arrange special requests, just let us know!"
+                ];
+                
+                const randomReply = replies[Math.floor(Math.random() * replies.length)];
+                
+                const sellerMsg = document.createElement('div');
+                sellerMsg.style.cssText = `
+                    background: rgba(236, 64, 122, 0.1);
+                    padding: 10px;
+                    margin: 10px 20px 10px 0;
+                    border-radius: 0 10px 10px 10px;
+                    border: 1px solid rgba(236, 64, 122, 0.2);
+                `;
+                sellerMsg.innerHTML = `<strong style="color: var(--pink-dark); font-weight: 600;">LOVELIST Seller:</strong> ${randomReply}`;
+                chatMessages.appendChild(sellerMsg);
+                
+                // Scroll to bottom
+                chatMessages.scrollTop = chatMessages.scrollHeight;
+            }, 1000);
+            
+            // Scroll to bottom
+            chatMessages.scrollTop = chatMessages.scrollHeight;
+        }
+
+        // === NOTIFICATION SYSTEM ===
+        function showNotification(message) {
+            // Create notification element
+            const notification = document.createElement('div');
+            notification.style.cssText = `
+                position: fixed;
+                bottom: 20px;
+                right: 20px;
+                background: linear-gradient(135deg, var(--pink-medium) 0%, var(--pink-dark) 100%);
+                color: var(--white);
+                padding: 15px 25px;
+                border: 2px solid rgba(255, 255, 255, 0.5);
+                font-family: 'Montserrat', sans-serif;
+                font-weight: 600;
+                font-size: 14px;
+                z-index: 10001;
+                animation: slideIn 0.3s;
+                border-radius: 15px;
+                box-shadow: 0 6px 20px rgba(216, 27, 96, 0.3);
+                display: flex;
+                align-items: center;
+                gap: 10px;
+            `;
+            notification.textContent = message;
+            document.body.appendChild(notification);
+            
+            // Remove after 3 seconds
+            setTimeout(() => {
+                notification.style.animation = 'slideOut 0.3s';
+                setTimeout(() => notification.remove(), 300);
+            }, 3000);
+        }
+
+        // Add slideOut animation
+        const style = document.createElement('style');
+        style.textContent = `
+            @keyframes slideIn {
+                from { transform: translateX(100%); opacity: 0; }
+                to { transform: translateX(0); opacity: 1; }
+            }
+            @keyframes slideOut {
+                from { transform: translateX(0); opacity: 1; }
+                to { transform: translateX(100%); opacity: 0; }
+            }
+        `;
+        document.head.appendChild(style);
+    </script>
+</body>
+</html>
